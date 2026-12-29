@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marchante: punto de venta para repartidores de abarrotes</title>
+<meta name="description" content="Vende, fía, cobra abonos e imprime tus tickets desde el celular. Prueba gratis 14 días.">
+<meta name="theme-color" content="#0b9a78">
+<style>
+  :root{
+    --verde:#0b9a78; --verde-osc:#067a5f; --verde-claro:#e3f5ef;
+    --naranja:#f58b1f;
+    --fondo:#f7faf9; --tarjeta:#ffffff; --texto:#14201c; --suave:#5a6b65; --linea:#e1e9e6;
+    --radio:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --fondo:#0e1513; --tarjeta:#16201d; --texto:#eaf2ef; --suave:#9fb2ab; --linea:#25332f; --verde-claro:#12302a; }
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;-webkit-text-size-adjust:100%}
+  .caja{max-width:1040px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+
+  /* ---------- Portada ---------- */
+  .portada{background:linear-gradient(160deg,var(--verde) 0%,var(--verde-osc) 100%);color:#fff;border-radius:0 0 36px 36px;padding:28px 0 64px}
+  .marca{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--verde);display:grid;place-items:center;font-size:24px;font-weight:800}
+  .portada-cuerpo{display:grid;gap:36px;align-items:center;padding-top:44px}
+  h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .sub{font-size:clamp(1.05rem,2.6vw,1.25rem);opacity:.95;margin-top:16px;max-width:34em}
+  .boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-size:1.1rem;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .boton:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .boton-descarga{background:#fff;color:var(--verde-osc);box-shadow:0 8px 24px rgba(0,0,0,.2);margin-top:28px;width:100%}
+  .boton-descarga:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+  .nota{font-size:.9rem;opacity:.85;margin-top:14px}
+
+  /* ---------- Maqueta del telefono (dibujada, sin imagenes) ---------- */
+  .telefono{justify-self:center;width:230px;border-radius:32px;background:#0c1512;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .pantalla{background:var(--fondo);border-radius:24px;overflow:hidden;color:#14201c}
+  .p-cab{background:var(--verde);color:#fff;padding:16px 14px 18px;border-radius:0 0 22px 22px}
+  .p-cab small{opacity:.8;font-weight:700;font-size:.62rem;letter-spacing:.06em}
+  .p-cab b{display:block;font-size:1.05rem;margin-top:2px}
+  .p-cuerpo{padding:12px;display:grid;gap:8px;background:#f4f8f6}
+  .p-card{background:#fff;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem}
+  .p-card span{color:#5a6b65}
+  .p-card strong{color:var(--verde);font-size:.9rem}
+  .p-card.alerta strong{color:var(--naranja)}
+
+  /* ---------- Secciones ---------- */
+  section{padding:56px 0 0}
+  h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+  .lead{color:var(--suave);margin-bottom:28px;max-width:40em}
+  .rejilla{display:grid;gap:14px}
+  .tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:20px}
+  .tarjeta h3{font-size:1.05rem;margin-bottom:4px}
+  .tarjeta p{color:var(--suave);font-size:.95rem}
+  .icono{width:44px;height:44px;border-radius:12px;background:var(--verde-claro);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+
+  .pasos{counter-reset:paso;display:grid;gap:14px}
+  .paso{position:relative;padding-left:62px}
+  .paso::before{counter-increment:paso;content:counter(paso);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;display:grid;place-items:center}
+  .paso h3{font-size:1.05rem}
+  .paso p{color:var(--suave);font-size:.95rem}
+
+  .planes{display:grid;gap:12px}
+  .plan{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .plan b{font-size:1.05rem}
+  .plan small{display:block;color:var(--suave)}
+  .plan .precio{font-size:1.3rem;font-weight:800;color:var(--verde);white-space:nowrap}
+  .plan.mejor{border:2px solid var(--verde)}
+  .etiqueta{display:inline-block;background:var(--naranja);color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+
+  details{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--suave);margin-top:10px;font-size:.95rem}
+
+  .final{margin-top:56px;background:var(--verde-claro);border-radius:28px;padding:36px 24px;text-align:center}
+  .final .boton-descarga{background:var(--verde);color:#fff;max-width:420px;box-shadow:none}
+  .boton-wa{background:transparent;color:var(--verde-osc);border:2px solid var(--verde);margin-top:14px;min-height:50px}
+  @media (prefers-color-scheme: dark){ .boton-wa{color:#7fe0c6} }
+  footer{padding:36px 0 48px;color:var(--suave);font-size:.85rem;text-align:center}
+
+  @media (min-width:760px){
+    .portada-cuerpo{grid-template-columns:1.25fr .75fr}
+    .boton-descarga{width:auto}
+    .rejilla{grid-template-columns:repeat(3,1fr)}
+    .pasos{grid-template-columns:repeat(3,1fr)}
+    .planes{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="caja">
+    <div class="marca"><div class="logo" aria-hidden="true">M</div>MARCHANTE</div>
+
+    <div class="portada-cuerpo">
+      <div>
+        <h1>Tu tienda sobre ruedas, en tu celular.</h1>
+        <p class="sub">Vende, fía, cobra abonos e imprime tus tickets. Hecha para repartidores de abarrotes: rápida, clara y sin complicaciones.</p>
+
+        <!-- ▼▼ AQUÍ VA EL LINK DE DESCARGA (ver instrucciones) ▼▼ -->
+        <a class="boton boton-descarga" id="descargar"
+           href="https://github.com/jrrodyrguez-wq/marchante-descargas/releases/latest/download/marchante.apk"
+           download="marchante.apk">
+          ⬇ Descargar para Android
+        </a>
+        <p class="nota">Gratis por 14 días · Android 7 o superior · archivo APK</p>
+      </div>
+
+      <div class="telefono" aria-hidden="true">
+        <div class="pantalla">
+          <div class="p-cab"><small>TU NEGOCIO</small><b>Resumen de hoy</b></div>
+          <div class="p-cuerpo">
+            <div class="p-card"><span>Ventas de hoy</span><strong>$2,480</strong></div>
+            <div class="p-card"><span>Por cobrar</span><strong>$1,150</strong></div>
+            <div class="p-card alerta"><span>Por agotarse</span><strong>4 productos</strong></div>
+            <div class="p-card"><span>Última venta</span><strong>$185</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="caja">
+
+  <section id="funciones">
+    <h2>Todo lo que necesitas para vender en la calle</h2>
+    <p class="lead">Un punto de venta pensado para la ruta: pocos toques, números claros y tickets al momento.</p>
+    <div class="rejilla">
+      <div class="tarjeta"><div class="icono">🛒</div><h3>Ventas rápidas</h3><p>Arma el carrito, elige contado o fiado y cobra en segundos.</p></div>
+      <div class="tarjeta"><div class="icono">👥</div><h3>Clientes y abonos</h3><p>Lleva el saldo de cada cliente y registra sus abonos sin perder la cuenta.</p></div>
+      <div class="tarjeta"><div class="icono">📦</div><h3>Inventario</h3><p>Controla tu mercancía y mira qué se está agotando antes de que falte.</p></div>
+      <div class="tarjeta"><div class="icono">🖨️</div><h3>Tickets por Bluetooth</h3><p>Imprime en tu impresora térmica de 58 mm directo desde el celular.</p></div>
+      <div class="tarjeta"><div class="icono">💬</div><h3>Tickets por WhatsApp</h3><p>Manda el ticket a cualquier cliente con un toque.</p></div>
+      <div class="tarjeta"><div class="icono">☁️</div><h3>Respaldo de tus datos</h3><p>Guarda copias de tu información y recupérala si cambias de celular.</p></div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2>Instálala en 3 pasos</h2>
+    <p class="lead">Se instala directo, sin tienda de aplicaciones. Hazlo desde tu celular.</p>
+    <div class="pasos">
+      <div class="paso"><h3>Descarga</h3><p>Toca el botón verde de esta página. Se baja el archivo <b>marchante.apk</b>.</p></div>
+      <div class="paso"><h3>Permite la instalación</h3><p>Abre el archivo. Si Android te lo pide, activa <b>“Permitir desde esta fuente”</b> y regresa.</p></div>
+      <div class="paso"><h3>Abre y vende</h3><p>Toca <b>Instalar</b>, abre Marchante y empieza tu prueba gratis de 14 días.</p></div>
+    </div>
+  </section>
+
+  <section id="planes">
+    <h2>Planes</h2>
+    <p class="lead">Prueba 14 días gratis. Después elige cuánto tiempo quieres. Pagas por transferencia y recibes tu código por WhatsApp.</p>
+    <div class="planes">
+      <div class="plan"><div><b>1 mes</b><small>Para probar con calma</small></div><div class="precio">$99</div></div>
+      <div class="plan"><div><b>2 meses</b><small>$94 al mes</small></div><div class="precio">$189</div></div>
+      <div class="plan"><div><b>3 meses</b><small>$83 al mes</small></div><div class="precio">$249</div></div>
+      <div class="plan"><div><b>4 meses</b><small>$82 al mes</small></div><div class="precio">$329</div></div>
+      <div class="plan"><div><b>5 meses</b><small>$78 al mes</small></div><div class="precio">$389</div></div>
+      <div class="plan"><div><b>6 meses</b><small>$75 al mes</small></div><div class="precio">$449</div></div>
+      <div class="plan"><div><b>7 meses</b><small>$74 al mes</small></div><div class="precio">$519</div></div>
+      <div class="plan"><div><b>8 meses</b><small>$72 al mes</small></div><div class="precio">$579</div></div>
+      <div class="plan"><div><b>9 meses</b><small>$71 al mes</small></div><div class="precio">$639</div></div>
+      <div class="plan"><div><b>10 meses</b><small>$70 al mes</small></div><div class="precio">$699</div></div>
+      <div class="plan"><div><b>11 meses</b><small>$68 al mes</small></div><div class="precio">$749</div></div>
+      <div class="plan mejor"><div><b>12 meses</b><span class="etiqueta">MEJOR PRECIO</span><small>$67 al mes</small></div><div class="precio">$799</div></div>
+      <div class="plan"><div><b>Permanente</b><small>Un solo pago, para siempre</small></div><div class="precio">$1,499</div></div>
+    </div>
+    <p class="lead" style="margin-top:14px;font-size:.9rem">Precios en pesos mexicanos. Entre más meses eliges, menos pagas por mes.</p>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Por qué Android me avisa al instalar?</summary>
+      <p>Porque la app no se descarga de la Play Store, y Android avisa con todas las apps que se instalan directo. Descárgala solo desde esta página.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa cuando termina la prueba?</summary>
+      <p>La app deja de registrar ventas nuevas, pero tu información no se borra. Cuando activas tu licencia, sigues donde te quedaste.</p>
+    </details>
+    <details>
+      <summary>¿Qué impresora necesito?</summary>
+      <p>Una impresora térmica Bluetooth de 58 mm. Primero la emparejas en los ajustes de Bluetooth de tu celular y luego la eliges dentro de Marchante.</p>
+    </details>
+    <details>
+      <summary>¿Y si cambio de celular?</summary>
+      <p>Haz un respaldo en Ajustes → Respaldo de datos, mándalo a tu WhatsApp y restáuralo en el celular nuevo.</p>
+    </details>
+  </section>
+
+  <div class="final">
+    <h2>Empieza hoy, es gratis 14 días</h2>
+    <p class="lead" style="margin:0 auto 20px">Descárgala y prueba todas las funciones sin pagar nada.</p>
+    <a class="boton boton-descarga" href="https://github.com/jrrodyrguez-wq/marchante-descargas/releases/latest/download/marchante.apk" download="marchante.apk">⬇ Descargar para Android</a>
+    <br>
+    <!-- ▼ Cambia 52XXXXXXXXXX por tu número con lada: 52 + 10 dígitos ▼ -->
+    <a class="boton boton-wa" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20informes%20de%20Marchante">💬 Preguntar por WhatsApp</a>
+  </div>
+</main>
+
+<footer>
+  <div class="caja">© 2026 Marchante · Punto de venta para repartidores de abarrotes<br><span id="version-actual"></span></div>
+</footer>
+
+<script>
+  // Muestra la version publicada (se lee de version.json, el mismo archivo que usa la app para actualizar)
+  fetch("version.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById("version-actual").textContent = "Última versión: " + d.version;
+  }).catch(function () {});
+</script>
+
+</body>
+</html>
